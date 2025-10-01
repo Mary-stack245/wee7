@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment: Scope, Parameters, and Animations</title>
+    <!-- Load Tailwind CSS for modern utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /*
+        styles.css component: All your transitions and keyframe animations
+        */
+
+        /* Define a slow, smooth transition for layout properties */
+        .content-card {
+            transition: all 0.5s ease-in-out;
+            transform-origin: center;
+        }
+
+        /* Define the active state for the card (simulating a hover/click effect) */
+        .content-card.active {
+            transform: scale(1.05); /* Transition: Scaling effect */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            border-color: #f59e0b; /* Change border color */
+        }
+
+        /* Keyframe Animation: Used for a pulsing glow on the status element */
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            50% { box-shadow: 0 0 15px 5px rgba(245, 158, 11, 0.5); }
+        }
+
+        .status-dot.active {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 font-inter">
+
+    <!-- index.html component: Structured Content -->
+    <div id="project-card" 
+         class="content-card w-full max-w-lg bg-white p-8 rounded-xl border-4 border-gray-300 shadow-xl cursor-pointer"
+         onclick="handleCardClick('project-card')">
+        
+        <h1 class="text-3xl font-bold text-gray-800 mb-4">Interactive Project Card</h1>
+        
+        <!-- Status Indicator (Target for Keyframe Animation) -->
+        <div class="flex items-center space-x-2 mb-6">
+            <span id="status-dot" class="status-dot h-3 w-3 rounded-full bg-red-500"></span>
+            <span id="status-text" class="text-lg font-medium text-gray-600">Status: Inactive</span>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Section 1: Assignment Description -->
+            <div class="p-4 bg-indigo-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-indigo-700">Assignment Part 1: Structure</h2>
+                <p class="text-gray-700">This section demonstrates structured content layout (using Tailwind utilities).</p>
+            </div>
+            
+            <!-- Section 2: Transitions & Keyframes (CSS) -->
+            <div class="p-4 bg-teal-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-teal-700">Assignment Part 2: Visual Effects</h2>
+                <p class="text-gray-700">Click the card to trigger a CSS transition (`transform: scale`) and keyframe animation (`pulse-glow`) on the status dot.</p>
+            </div>
+
+            <!-- Section 3: Functional Logic (JavaScript) -->
+            <div class="p-4 bg-yellow-50 rounded-lg">
+                <h2 class="text-xl font-semibold text-yellow-700">Assignment Part 3: JavaScript Logic</h2>
+                <p id="logic-output" class="text-gray-800 font-mono text-sm mt-2">JS Output: Awaiting click...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 
+    script.js component: Your functional logic demonstrating scope, parameters, 
+    return values, and animation triggers 
+    -->
+    <script>
+        // Global scope variables (accessible everywhere)
+        let isActive = false;
+
+        /**
+         * @function calculateNextState
+         * @description Demonstrates a function with parameters and a return value.
+         * @param {boolean} currentState - The current active state of the card.
+         * @returns {string} The formatted message for the JS output element.
+         */
+        function calculateNextState(currentState) {
+            // Local scope variable (only available within this function)
+            const nextState = !currentState; 
+            
+            // Return value demonstrating logic
+            if (nextState) {
+                return `New state calculated: ACTIVE. Current timestamp: ${Date.now()}`;
+            } else {
+                return `New state calculated: INACTIVE. Current timestamp: ${Date.now()}`;
+            }
+        }
+
+
+        /**
+         * @function handleCardClick
+         * @description Toggles the 'active' class and updates the UI.
+         * @param {string} elementId - The ID of the primary card element.
+         */
+        function handleCardClick(elementId) {
+            // 1. Functional Logic (Triggered by onclick event)
+            const card = document.getElementById(elementId);
+            const dot = document.getElementById('status-dot');
+            const text = document.getElementById('status-text');
+            const output = document.getElementById('logic-output');
+            
+            // 2. Demonstrate Parameter and Return Value
+            const logMessage = calculateNextState(isActive);
+
+            // 3. Animation Trigger (Toggles CSS class)
+            isActive = !isActive;
+            
+            if (isActive) {
+                card.classList.add('active');
+                dot.classList.add('active', 'bg-yellow-500');
+                dot.classList.remove('bg-red-500');
+                text.textContent = 'Status: Active';
+            } else {
+                card.classList.remove('active');
+                dot.classList.remove('active', 'bg-yellow-500');
+                dot.classList.add('bg-red-500');
+                text.textContent = 'Status: Inactive';
+            }
+            
+            // 4. Update JS Output
+            output.textContent = "JS Output: " + logMessage;
+        }
+
+        // Animation check on load (not explicitly requested, but good practice)
+        window.onload = () => {
+            console.log("Script loaded and ready. Click the card to start the assignment demonstration.");
+        };
+    </script>
+</body>
+</html>
